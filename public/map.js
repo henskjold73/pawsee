@@ -70,6 +70,16 @@ const PawMap = (() => {
     });
     return { w: Math.max(x, 1), h: Math.max(1, ...groups.map(g => 2 * g.r)), groups };
   }
+  // grow the world to the page's shape (width / height), the islands centred and more backdrop round them, so the map fills the page
+  function fit(L, aspect) {
+    const w = Math.max(L.w, Math.round(L.h * aspect)), h = Math.max(L.h, Math.round(L.w / aspect)), dx = (w - L.w) / 2, dy = (h - L.h) / 2;
+    const at = p => ({ ...p, x: Math.round(p.x + dx), y: Math.round(p.y + dy) });
+    return { w, h, groups: L.groups.map(g => ({ ...g, cx: g.cx + dx, cy: g.cy + dy, sea: at(g.sea),
+      spots: Object.fromEntries(Object.entries(g.spots).map(([n, p]) => [n, at(p)])) })) };
+  }
+  // the room left for the map: the page's width, and the window's height below the map's top
+  const aspect = () => { const top = hold.getBoundingClientRect().top + scrollY;
+    return (section.clientWidth || innerWidth) / Math.max(320, innerHeight - top - 52); }; // 52: the body's bottom padding and a little air, so the page doesn't scroll
   // a building's spot on its place, around the middle
   const buildingAt = (i, n) => n < 2 ? { x: 0, y: -14 } : { x: Math.round(Math.cos(i / n * 2 * Math.PI - Math.PI / 2) * 40), y: Math.round(Math.sin(i / n * 2 * Math.PI - Math.PI / 2) * 34) };
   const label = (x, y, text, size = 18) => `<text class="mlab" x="${x}" y="${y}" text-anchor="middle" font-size="${size}">${esc(text)}</text>`;
@@ -124,7 +134,11 @@ const PawMap = (() => {
   let lastSig = '', world = null;
   const AGENT = 76; // a paw's size in map units
 
+  let lastSnap = null, resizing = 0;
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => lastSnap && render(lastSnap), 150); });
+
   function render(snap) {
+    lastSnap = snap;
     showButton();
     const k = kit();
     if (!document.body.classList.contains('mapmode')) return;
@@ -139,12 +153,11 @@ const PawMap = (() => {
     const agents = all.filter(a => (a.project || '') === repo), others = all.length - agents.length;
     showBar(repos, repo, count, others);
     hold.hidden = !agents.length; // no agents: the page's own "No agents yet" says so
-    const L = layout([repo]);
+    const L = fit(layout([repo]), aspect());
     const sig = Faces.style.name + JSON.stringify(L);
     if (sig !== lastSig || !world) {
       hold.innerHTML = `<div class="mapworld"><svg class="mapbg" viewBox="0 0 ${L.w} ${L.h}" role="img" aria-label="Map of where the agents are working">${drawWorld(k, L)}</svg><div class="mapagents"></div></div>`;
       world = hold.querySelector('.mapagents');
-      hold.firstElementChild.style.width = `min(100%, calc(72vh * ${(L.w / L.h).toFixed(3)}))`;
       for (const el of paws.values()) world.appendChild(el); // keep the paws (and their walk) across a redraw
       lastSig = sig;
     }
