@@ -55,20 +55,23 @@ const PawMap = (() => {
     }
   }
 
-  // ---- layout: one island group per project, side by side ----
+  // ---- layout: one island group per project, in rows; each group keeps to its own circle, so repos never cross ----
   function layout(projects) {
-    let x = 0;
-    const groups = projects.map(project => {
+    const cols = Math.ceil(Math.sqrt(projects.length * 1.6)); // a little wider than tall, like a page
+    let x = 0, y = 0, rowH = 0, w = 0;
+    const groups = projects.map((project, i) => {
       const pl = Object.entries(places[project] || {});
       const rings = Math.max(1, ...pl.map(([, p]) => p.ring));
-      const r = RING * rings + 120, cx = x + r, cy = r; x += 2 * r;
+      const r = RING * rings + 120;
+      if (i && i % cols === 0) { y += rowH; x = 0; rowH = 0; }
+      const cx = x + r, cy = y + r; x += 2 * r; w = Math.max(w, x); rowH = Math.max(rowH, 2 * r);
       const spots = Object.fromEntries(pl.map(([name, p]) => {
         const n = 6 * p.ring, ang = (p.slot / n) * 2 * Math.PI + p.ring * 0.5 - Math.PI / 2;
         return [name, { x: Math.round(cx + Math.cos(ang) * RING * p.ring), y: Math.round(cy + Math.sin(ang) * RING * p.ring), b: p.b }];
       }));
       return { project, r, cx, cy, spots, sea: { x: Math.round(cx - r * .72), y: Math.round(cy - r * .72) } };
     });
-    return { w: Math.max(x, 1), h: Math.max(1, ...groups.map(g => 2 * g.r)), groups };
+    return { w: Math.max(w, 1), h: Math.max(1, y + rowH), groups };
   }
   // grow the world to the page's shape (width / height), the islands centred and more backdrop round them, so the map fills the page
   function fit(L, aspect) {
@@ -119,10 +122,12 @@ const PawMap = (() => {
   let picked = null;
   try { picked = localStorage.getItem('pawsee-map-repo'); } catch {}
   pick.onchange = () => { picked = pick.value; try { localStorage.setItem('pawsee-map-repo', picked); } catch {} if (last) render(last); };
+  const ALL = '\u0001all'; // the picker's "every repo on one map"
   function showBar(repos, repo, count, others) {
     const opts = repos.map(r => `${r}\u0000${count.get(r)}`).join('|');
     if (pick._opts !== opts) {
-      pick.replaceChildren(...repos.map(r => new Option(`🗺 ${r || 'no repo'} (${count.get(r)})`, r)));
+      const total = [...count.values()].reduce((a, b) => a + b, 0);
+      pick.replaceChildren(new Option(`🗺 All repos (${total})`, ALL), ...repos.map(r => new Option(`🗺 ${r || 'no repo'} (${count.get(r)})`, r)));
       pick._opts = opts;
     }
     pick.value = repo;
@@ -145,15 +150,16 @@ const PawMap = (() => {
     const now = snap.now || Date.now(), all = snap.agents;
     for (const a of all) if (a.where) remember(a.project || '', a.where, now);
     try { localStorage.setItem('pawsee-map', JSON.stringify(places)); } catch {}
-    // a map is one repo's world, so it shows one repo at a time (the busiest, unless one was picked); the cards show them all
+    // a map shows one repo's world (the busiest, unless one was picked), or every repo side by side when "All repos" is picked
     const count = new Map();
     for (const a of all) count.set(a.project || '', (count.get(a.project || '') || 0) + 1);
     const repos = [...count.keys()].sort();
-    const repo = count.has(picked) ? picked : repos.slice().sort((x, y) => count.get(y) - count.get(x))[0] ?? '';
-    const agents = all.filter(a => (a.project || '') === repo), others = all.length - agents.length;
+    const repo = picked === ALL || count.has(picked) ? picked : repos.slice().sort((x, y) => count.get(y) - count.get(x))[0] ?? '';
+    const shown = repo === ALL ? repos : [repo];
+    const agents = all.filter(a => shown.includes(a.project || '')), others = all.length - agents.length;
     showBar(repos, repo, count, others);
     hold.hidden = !agents.length; // no agents: the page's own "No agents yet" says so
-    const L = fit(layout([repo]), aspect());
+    const L = fit(layout(shown), aspect());
     const sig = Faces.style.name + JSON.stringify(L);
     if (sig !== lastSig || !world) {
       hold.innerHTML = `<div class="mapworld"><svg class="mapbg" viewBox="0 0 ${L.w} ${L.h}" role="img" aria-label="Map of where the agents are working">${drawWorld(k, L)}</svg><div class="mapagents"></div></div>`;

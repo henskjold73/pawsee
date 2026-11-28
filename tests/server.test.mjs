@@ -217,7 +217,7 @@ test('Claude Code: file tools put the agent in a domain for the map, and it stay
   s.prompt('Fix the parser');
   s.tool('Read', { file_path: '/work/demo/lib/parser/tokens.js' });
   let m = await h.until(a => main(a, id)?.where && main(a, id), 'main in a domain');
-  assert.deepEqual(m.where, { eco: 'plain', domain: 'parser', building: null });
+  assert.deepEqual(m.where, { eco: 'plain', domain: 'parser', building: 'tokens.js' });
   s.tool('Bash', { command: 'npm test' });
   m = await h.until(a => main(a, id)?.kind === 'shell' && main(a, id), 'shell');
   assert.equal(m.where.domain, 'parser'); // a command without a file does not move it
