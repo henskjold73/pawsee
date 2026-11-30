@@ -194,7 +194,7 @@ const PawMap = (() => {
         el._until = Date.now() + ROAM_MS; el.classList.toggle('west', x < el._x); }
       el._x = x; el._y = y;
       el.style.left = left; el.style.top = top;
-      el.style.width = (AGENT / L.w * 100).toFixed(3) + '%';
+      el.style.width = ((isMain ? AGENT * 1.3 : AGENT) / L.w * 100).toFixed(3) + '%';
       // on the way somewhere it walks, whatever it is doing; it settles into its own state when it gets there (transitionend)
       el._a = a;
       pawState(el, el._until > Date.now() ? { ...a, status: 'running' } : a, now);
