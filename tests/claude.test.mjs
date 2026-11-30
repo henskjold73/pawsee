@@ -123,6 +123,12 @@ test('MCP tools become "<server>-<tool>", with servers that have underscores or 
   assert.equal(startOf('mcp__a__b\nmore').data.toolName, 'mcp__a__b\nmore');
 });
 
+test('an MCP tool\'s own "path" (an ADO area path, say) is not a file in this repo, so it never moves the map', () => {
+  assert.equal(startOf('mcp__ado__wit_update_work_item', { path: '/MyProject/Area/Sub' }).data.arguments.path, undefined);
+  assert.equal(startOf('mcp__github__get_file_contents', { path: 'src/other-repo-file.ts' }).data.arguments.path, undefined);
+  assert.equal(startOf('Read', { file_path: '/a.txt' }).data.arguments.path, '/a.txt'); // a real file tool keeps its path
+});
+
 test('AskUserQuestion falls back to a generic question, and other tools get no message', () => {
   assert.equal(startOf('AskUserQuestion', {}).data.arguments.message, 'has a question');
   assert.equal(startOf('AskUserQuestion', { questions: [] }).data.arguments.message, 'has a question');

@@ -9,10 +9,11 @@ const TOOLS = {
 
 function toolEvent(b) {
   const i = b.input || {};
-  const arguments_ = { description: i.description, command: i.command, path: i.file_path || i.notebook_path || i.path, pattern: i.pattern || i.query,
-    url: i.url, skill: i.skill };
-  let toolName = TOOLS[b.name] || b.name;
   const mcp = b.name.match(/^mcp__([^_]+(?:_[^_]+)*?)__(.+)$/); // mcp__github__list_prs -> github-list_prs
+  // an MCP server's input schema is its own: a "path"-shaped field there (an ADO area path, say) is not a file this agent touched, so it never moves the map
+  const arguments_ = { description: i.description, command: i.command, path: mcp ? undefined : (i.file_path || i.notebook_path || i.path),
+    pattern: i.pattern || i.query, url: i.url, skill: i.skill };
+  let toolName = TOOLS[b.name] || b.name;
   if (mcp) toolName = `${mcp[1].replace(/^claude_ai_/, '').toLowerCase()}-${mcp[2]}`;
   if (b.name === 'AskUserQuestion') arguments_.message = i.questions?.[0]?.question || 'has a question';
   return { toolCallId: b.id, toolName, arguments: arguments_ };
