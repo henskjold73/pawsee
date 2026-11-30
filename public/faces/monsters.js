@@ -247,6 +247,9 @@ Faces.register((() => {
       // a glowing crystal on a rock: they gaze into it to see far-off things
       sea: () => `<ellipse cy="4" rx="34" ry="13" fill="#000" opacity=".18"/><path d="M-30 4q2-16 30-16t30 16q-12 10-30 10t-30-10z" fill="#8a7aa0" ${line(2.6)}/>`
         + `<circle cy="-38" r="30" fill="${CRYSTAL}" opacity=".22"/><path d="M0 -76l16 26-6 36h-20l-6-36z" fill="${CRYSTAL}" ${line(2.6)}/><path d="M0 -76l-4 34 4 28M-16 -50l12 8 20-8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8"/>`,
+      // a crate dragged in from outside the lair, with something peeking over the lid
+      outside: () => `<ellipse cy="4" rx="30" ry="10" fill="#000" opacity=".2"/><path d="M-24 2h48v-26h-48z" fill="${ROCK[1]}" ${line(2.6)}/><path d="M-24 -24h48" stroke="${INK}" stroke-width="2"/>`
+        + `<path d="M-24 -24l6-8h36l6 8" fill="${ROCK[5]}" ${line(2.4)}/>${eyes(0, -28, .7)}`,
     };
   })();
 

@@ -237,6 +237,9 @@ Faces.register((() => {
       sea: () => `<ellipse cy="6" rx="34" ry="9" fill="#000" opacity=".2"/><path d="M-20 4l-6 8M20 4l6 8M0 6v8" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`
         + `<path d="M-30 -24q-4 30 30 30t30-30z" fill="#2a2434" ${line(2.6)}/><ellipse cy="-24" rx="30" ry="8" fill="${BREW}" ${line(2.4)}/>`
         + `<circle cx="-10" cy="-30" r="4" fill="${BREW}" ${line(1.4)}/><circle cx="8" cy="-40" r="5" fill="${BREW}" ${line(1.4)}/><circle cx="-2" cy="-54" r="3" fill="${BREW}" ${line(1.2)}/><circle cy="-30" r="34" fill="${BREW}" opacity=".12"/>`,
+      // a trick-or-treat sack brought in from outside the patch, spilled with candy
+      outside: () => `<ellipse cy="8" rx="24" ry="7" fill="#000" opacity=".25"/><path d="M-20 4q-4-26 20-26t20 26q-4 8-20 8t-20-8z" fill="${DIRT}" ${line(2.4)}/><path d="M-20 4h40" stroke="${DIRT_DARK}" stroke-width="2"/>`
+        + `<circle cx="-10" cy="12" r="5" fill="${PUMPKIN}" ${line(1.8)}/><circle cx="4" cy="14" r="4" fill="${GLOW}" ${line(1.6)}/><circle cx="14" cy="9" r="4.5" fill="${BREW}" ${line(1.6)}/>`,
     };
   })();
 

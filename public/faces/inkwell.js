@@ -236,6 +236,8 @@ Faces.register((() => {
       sea: () => { const rnd = rng(31);
         return `<ellipse rx="34" ry="12" fill="${WASH}" opacity=".4"/>` + tree(0, 4, 1.2, rnd)
           + `<g transform="translate(-14 -62)" ${MW}><path d="M-12 0q4-12 16-12q8 0 10 6l8 2-8 3q-2 10-14 10q-10 0-12-9z" fill="${INK}"/><path d="M-12 0l-10 6 10-1" fill="${INK}"/><circle cx="8" cy="-5" r="1.8" fill="${GLOW}"/></g>`; },
+      // an old satchel left on the ground, brought back from somewhere else
+      outside: () => `<ellipse rx="30" ry="10" fill="${WASH}" opacity=".3"/><g ${MW}><path d="M-22 6l4-20h36l4 20z" fill="${PATCH}" ${ink(2.4)}/><path d="M-18 -14q18-12 36 0" fill="none" stroke="${INK}" stroke-width="2.4"/><rect x="-6" y="-8" width="12" height="8" rx="2" fill="${TIN}" ${ink(1.8)}/></g>`,
     };
   })();
 

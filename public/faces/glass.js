@@ -223,6 +223,9 @@ Faces.register((() => {
       // a bell in a gold pane, ringing out
       sea: () => `<ellipse cy="-30" rx="38" ry="38" fill="${LEAD}"/><ellipse cy="-30" rx="33" ry="33" fill="${PANES[6]}"/><path d="M-16 -16q0-30 16-34q16 4 16 34l4 6h-40z" fill="${GOLD}" ${lead(2.6)}/>`
         + `<circle cy="-8" r="4" fill="${GOLD}" ${lead(2)}/><path d="M-26 -50q-6 10 0 20M26 -50q6 10 0 20" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>`,
+      // a pane of leaded glass depicting a travel chest with a gold lock
+      outside: () => `<rect x="-24" y="-30" width="48" height="34" rx="4" fill="${LEAD}"/><rect x="-21" y="-27" width="42" height="28" rx="3" fill="${PANES[4]}"/>`
+        + `<path d="M-21 -13h42M-6 -27v28M6 -27v28" ${lead(2.2)}/><circle cy="-13" r="4" fill="${GOLD}" ${lead(1.6)}/>`,
     };
   })();
 

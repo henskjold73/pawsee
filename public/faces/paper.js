@@ -218,6 +218,9 @@ Faces.register((() => {
       // a paper aeroplane in flight, with a dotted loop behind it
       sea: () => `<path d="M-40 10q-10-30 20-30t10 20" fill="none" stroke="${INK}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 5"/>`
         + `<g transform="translate(6 -26) rotate(-14)" ${SH}><path d="M-26 0l52-14-30 22z" fill="${WHITE}" ${cut()}/><path d="M-4 8l30-22-22 26z" fill="#e8e4da" ${cut()}/></g>`,
+      // a cut-paper gift box, tied with a ribbon, arrived from somewhere else
+      outside: () => `<g ${SH}><rect x="-22" y="-26" width="44" height="30" fill="${PAPERS[2]}" ${cut(1.8)}/><rect x="-22" y="-26" width="44" height="30" fill="none" stroke="${INK}" stroke-opacity=".2" stroke-width="1.2" stroke-dasharray="2 5"/>`
+        + `<rect x="-4" y="-26" width="8" height="30" fill="${PAPERS[0]}" ${cut(1.6)}/><path d="M-6 -26q6-10 12 0" fill="none" ${cut(1.6)}/></g>`,
     };
   })();
 

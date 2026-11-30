@@ -69,7 +69,7 @@ const PawMap = (() => {
         const n = 6 * p.ring, ang = (p.slot / n) * 2 * Math.PI + p.ring * 0.5 - Math.PI / 2;
         return [name, { x: Math.round(cx + Math.cos(ang) * RING * p.ring), y: Math.round(cy + Math.sin(ang) * RING * p.ring), b: p.b }];
       }));
-      return { project, r, cx, cy, spots, sea: { x: Math.round(cx - r * .72), y: Math.round(cy - r * .72) } };
+      return { project, r, cx, cy, spots, sea: { x: Math.round(cx - r * .72), y: Math.round(cy - r * .72) }, outside: { x: Math.round(cx + r * .72), y: Math.round(cy - r * .72) } };
     });
     return { w: Math.max(w, 1), h: Math.max(1, y + rowH), groups };
   }
@@ -77,7 +77,7 @@ const PawMap = (() => {
   function fit(L, aspect) {
     const w = Math.max(L.w, Math.round(L.h * aspect)), h = Math.max(L.h, Math.round(L.w / aspect)), dx = (w - L.w) / 2, dy = (h - L.h) / 2;
     const at = p => ({ ...p, x: Math.round(p.x + dx), y: Math.round(p.y + dy) });
-    return { w, h, groups: L.groups.map(g => ({ ...g, cx: g.cx + dx, cy: g.cy + dy, sea: at(g.sea),
+    return { w, h, groups: L.groups.map(g => ({ ...g, cx: g.cx + dx, cy: g.cy + dy, sea: at(g.sea), outside: at(g.outside),
       spots: Object.fromEntries(Object.entries(g.spots).map(([n, p]) => [n, at(p)])) })) };
   }
   // the room left for the map: the page's width, and the window's height below the map's top
@@ -98,6 +98,7 @@ const PawMap = (() => {
       }
       s += `<g transform="translate(${g.cx} ${g.cy})">${k.base(Faces.hash(g.project))}</g>`;
       s += `<g transform="translate(${g.sea.x} ${g.sea.y})">${k.sea()}</g>`;
+      s += `<g transform="translate(${g.outside.x} ${g.outside.y})">${k.outside()}</g>`;
       if (g.project) s += label(g.cx, g.cy - 116, g.project, 22);
     }
     return s;
@@ -108,6 +109,7 @@ const PawMap = (() => {
     const home = ['waiting', 'idle', 'failed', 'lost', 'done'].includes(a.status) || a.kind === 'ask';
     if (home) return { key: 'base', x: g.cx, y: g.cy + 40 };
     if (a.kind === 'web') return { key: 'sea', x: g.sea.x, y: g.sea.y + 30 };
+    if (a.where?.eco === 'outside') return { key: 'outside', x: g.outside.x, y: g.outside.y + 30 };
     const p = a.where && g.spots[a.where.domain];
     if (!p) return { key: 'base', x: g.cx, y: g.cy + 40 };
     const i = a.where.building ? p.b.indexOf(a.where.building) : -1, at = i < 0 ? { x: 0, y: 0 } : buildingAt(i, p.b.length);
@@ -148,7 +150,7 @@ const PawMap = (() => {
     const k = kit();
     if (!document.body.classList.contains('mapmode')) return;
     const now = snap.now || Date.now(), all = snap.agents;
-    for (const a of all) if (a.where) remember(a.project || '', a.where, now);
+    for (const a of all) if (a.where && a.where.eco !== 'outside') remember(a.project || '', a.where, now);
     try { localStorage.setItem('pawsee-map', JSON.stringify(places)); } catch {}
     // a map shows one repo's world (the busiest, unless one was picked), or every repo side by side when "All repos" is picked
     const count = new Map();
@@ -201,7 +203,7 @@ const PawMap = (() => {
       el.style.zIndex = Math.round(y);
       const name = isMain ? a.name : a.name.replace(/[-_]+/g, ' ');
       el.querySelector('.mname').textContent = name.length > 18 ? name.slice(0, 17) + '…' : name;
-      el.title = [name, a.activity, a.where && `in ${a.where.domain}${a.where.building ? ' › ' + a.where.building : ''}`, el._jump && 'Click to jump to its terminal'].filter(Boolean).join('\n');
+      el.title = [name, a.activity, a.where && (a.where.eco === 'outside' ? 'outside the repo' : `in ${a.where.domain}${a.where.building ? ' › ' + a.where.building : ''}`), el._jump && 'Click to jump to its terminal'].filter(Boolean).join('\n');
     }
     for (const [key, el] of paws) if (!seen.has(key)) { el.remove(); paws.delete(key); }
   }

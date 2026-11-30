@@ -229,6 +229,9 @@ Faces.register((() => {
       // a laptop on the floor, open, warm and glowing: a cat's favourite seat
       sea: () => `<ellipse cy="10" rx="40" ry="10" fill="#000" opacity=".12"/><path d="M-34 6l8-12h52l8 12z" fill="#b8bcc8" ${line(2.4)}/><path d="M-26 -6l4-40h44l4 40z" fill="#3a3e4a" ${line(2.4)}/>`
         + `<path d="M-20 -10l3-30h34l3 30z" fill="#6ad0f0"/><path d="M-12 -30h20M-12 -22h14M-12 -14h18" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`,
+      // a travel carrier, packed and ready to explore beyond the rugs, with a trail of paw prints leading off
+      outside: () => `<ellipse cy="10" rx="30" ry="9" fill="#000" opacity=".12"/><rect x="-26" y="-28" width="52" height="38" rx="8" fill="${BOARD}" ${line(2.4)}/><rect x="-18" y="-21" width="36" height="24" rx="12" fill="none" stroke="${BOARD_DARK}" stroke-width="2"/>`
+        + `<rect x="-10" y="-34" width="20" height="10" rx="4" fill="${BOARD_DARK}"/><circle cx="-4" cy="-9" r="7" fill="${INK}" opacity=".85"/>` + print(26, 18, 35) + print(36, 6, 35),
     };
   })();
 

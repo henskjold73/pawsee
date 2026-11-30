@@ -31,6 +31,7 @@
 //     building(name, seed)             one building on a place (a lib, a layer, a sub-folder), about 30 across
 //     route(x1, y1, x2, y2)            the way from the base to a place, in absolute map units
 //     sea()                            the spot agents go to when they search or fetch the web
+//     outside()                        the spot agents go to when they are working outside the repo (another folder, Downloads...)
 // Faces.kin() is there so a style's derive() can be one call: see faces/pixel.js.
 // A style with `secret: true` is left out of styles() until Faces.unlock(name) has been called for it (or while it is the one in use).
 // A spec is plain JSON, owned by its style, so each style can have its own parts. Unknown parts are ignored, so a spec from one style can be handed to another.
@@ -40,7 +41,7 @@ const Faces = (() => {
   const PIECES = ['style', 'ears', 'head', 'extra', 'hair', 'eyes', 'brows', 'nose', 'mouth', 'hat', 'scale'];
   const MOOD_CLASSES = ['eye-closed', 'eye-happy', 'eye-sleepy', 'eye-x', 'dizzy-eyes', 'worry-eyes', 'worry-brows', 'brows', 'yawn', 'worry-mouth'];
   const BODY_CLASSES = ['stick', 'lower', 'upper', 'torso', 'thigh', 'shin', 'arm', 'fore', 'side-l', 'side-r'];
-  const MAP_FUNCTIONS = ['backdrop', 'base', 'place', 'building', 'route', 'sea'];
+  const MAP_FUNCTIONS = ['backdrop', 'base', 'place', 'building', 'route', 'sea', 'outside'];
   const HAT_NAMES = ['pith', 'sailor', 'hard', 'beanie', 'bowler', 'party', 'chef', 'wizard'];
 
   // small seeded random and string hash, shared so that a style's agents keep their faces from one run to the next

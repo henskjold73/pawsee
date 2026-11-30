@@ -231,6 +231,9 @@ Faces.register((() => {
       sea: () => `<g transform="scale(.75)"><ellipse cy="6" rx="32" ry="10" fill="${MOOR_DARK}"/><rect x="-26" y="-36" width="52" height="38" rx="8" fill="#8a5a3a" ${line(2.4)}/><circle cx="-8" cy="-17" r="11" fill="#d8c8a0" ${line(2)}/>`
         + `<path d="M-14 -17h12M-14 -12h12M-14 -22h12" stroke="${INK}" stroke-opacity=".5" stroke-width="1.4"/><circle cx="14" cy="-24" r="4" fill="${GOLD}" ${line(1.4)}/><circle cx="14" cy="-10" r="4" fill="${GOLD}" ${line(1.4)}/>`
         + `<path d="M10 -36l12-34" ${line(2.2)}/>` + [10, 18].map((r, i) => `<path d="M${22 - r * .7} ${-74 - r * .4}q${f(r * .7)} ${-r} ${f(r * 1.4)} 0" fill="none" stroke="${WISP}" stroke-opacity="${.8 - i * .3}" stroke-width="2.4" stroke-linecap="round"/>`).join('') + '</g>', // shrunk to stay inside the map's top edge
+      // an old travel trunk by the gate, left behind with something still stirring inside
+      outside: () => `<ellipse cy="8" rx="26" ry="8" fill="${MOOR_DARK}"/><rect x="-22" y="-20" width="44" height="28" rx="3" fill="${WALL}" ${line(2.4)}/><rect x="-22" y="-20" width="44" height="28" rx="3" fill="none" stroke="${STONE}" stroke-width="1.6" stroke-dasharray="4 6"/>`
+        + `<rect x="-6" y="-26" width="12" height="8" rx="2" fill="${STONE}"/><circle cx="12" cy="-32" r="3" fill="${WISP}" opacity=".7"/><circle cx="18" cy="-42" r="2" fill="${WISP}" opacity=".5"/>`,
     };
   })();
 

@@ -226,6 +226,9 @@ Faces.register((() => {
       sea: () => { const bat = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 0q-6-8-14-6q4 4 2 8q-4-2-8 0q8 2 10 6q4-4 10-4q6 0 10 4q2-4 10-6q-4-2-8 0q-2-4 2-8q-8-2-14 6z" fill="${INK}"/>`;
         return `<ellipse cy="6" rx="30" ry="10" fill="${STONE_DARK}"/><rect x="-14" y="-62" width="28" height="64" fill="${STONE}" ${line(2.4)}/><path d="M-18 -62l18-24 18 24z" fill="${STONE_DARK}" ${line(2.4)}/>`
           + `<path d="M-7 -40v-10q0-7 7-7t7 7v10z" fill="${INK}"/><path d="M-4 -44q4-6 8 0z" fill="${GOLD}"/>` + bat(-30, -84, .8) + bat(26, -96, .7) + bat(34, -66, .55); },
+      // a traveller's trunk, left outside the keep's gate
+      outside: () => `<ellipse cy="6" rx="26" ry="8" fill="${STONE_DARK}"/><rect x="-20" y="-24" width="40" height="28" rx="2" fill="${WOOD}" ${line(2.4)}/><path d="M-20 -8h40" stroke="${GOLD}" stroke-width="1.6"/>`
+        + `<rect x="-6" y="-16" width="12" height="9" rx="2" fill="${STONE}" ${line(1.8)}/><circle cy="-11" r="1.8" fill="${GOLD}"/>`,
     };
   })();
 

@@ -226,4 +226,7 @@ test('Claude Code: file tools put the agent in a domain for the map, and it stay
   sub.tool('Edit', { file_path: '/work/demo/src/billing/invoice/total.js' });
   const kid = await h.until(a => a.find(c => c.session === id.slice(0, 8) && c.id !== 'main' && c.where), 'sub-agent in a domain');
   assert.deepEqual(kid.where, { eco: 'plain', domain: 'billing', building: 'invoice' });
+  s.tool('Read', { file_path: '/Users/demo/Downloads/screenshot.png' });
+  m = await h.until(a => main(a, id)?.where?.eco === 'outside' && main(a, id), 'outside the repo');
+  assert.deepEqual(m.where, { eco: 'outside' });
 });

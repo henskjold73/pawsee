@@ -258,6 +258,9 @@ Faces.register((() => {
       route: (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${ROAD}" stroke-width="11" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-width="2" stroke-dasharray="8 10"/>`,
       // the village post box
       sea: () => `<ellipse cy="4" rx="22" ry="7" fill="#000" opacity=".15"/><path d="M-14 4v-44q0-14 14-14t14 14v44z" fill="#e8403a" ${line(3)}/><path d="M-9 -30h18" ${line(3)}/><path d="M-10 -16h20" stroke="#fff" stroke-width="3"/><path d="M-18 4h36" ${line(3)}/>`,
+      // a signpost at the edge of the village, pointing off the map
+      outside: () => `<ellipse cy="4" rx="10" ry="4" fill="#000" opacity=".15"/><path d="M0 4v-54" ${line(4)}/>`
+        + `<path d="M-2 -40h34l-8 9 8 9h-34z" fill="${ROAD}" ${line(2.4)}/><path d="M2 -24h-34l8-9-8-9h34z" fill="#fff" ${line(2.4)}/>`,
     };
   })();
 

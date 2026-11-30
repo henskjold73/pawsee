@@ -1,4 +1,4 @@
-// Which part of a codebase a file belongs to, for the map view: { eco, domain, building } or null (a file at the root, or outside it).
+// Which part of a codebase a file belongs to, for the map view: { eco, domain, building }, { eco: 'outside' } for a file outside the repo, or null (a root file with no domain of its own).
 // The ecosystem decides what a "domain" is: an Nx lib (or its scope tag), a .NET project, a React page or feature, a Django app or Python package, else a folder.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, relative, isAbsolute, basename } from 'node:path';
@@ -75,7 +75,7 @@ export function makeDomainOf(fs = realFs) {
     if (!file || !root) return null;
     const abs = isAbsolute(file) ? file : join(root, file);
     const rel = relative(root, abs);
-    if (!rel || rel.startsWith('..') || isAbsolute(rel)) return null;
+    if (!rel || rel.startsWith('..') || isAbsolute(rel)) return { eco: 'outside' }; // a path the repo doesn't contain (another folder, Downloads...)
     const parts = rel.split(/[\\/]/);
     const atRoot = parts.length < 2; // a file at the root: the base in a structured repo, its own island in a plain one
     const dir = dirname(abs), ups = upFrom(dir, root);

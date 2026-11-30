@@ -280,6 +280,9 @@ Faces.register((() => {
       // the notice board, with news pinned to it
       sea: () => `<path d="M-24 10V-40M24 10V-40" fill="none" ${ln(WOOD[2], 5)}/><rect x="-30" y="-48" width="60" height="38" fill="${WOOD[0]}" ${ln(WOOD[2], 2.6)}/><path d="M-34 -48L0 -62L34 -48Z" fill="${WOOD[1]}" ${ln(WOOD[2], 2.4)}/>`
         + [[-22, -42, 14, 16, '#f2f0e8'], [-4, -44, 12, 14, '#f2e6a0'], [12, -40, 14, 18, '#f2f0e8'], [-18, -24, 16, 10, '#f2d0c8']].map(([x, y, w, hh, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}" ${ln('#7a6a4a', 1.2)}/><circle cx="${x + w / 2}" cy="${y + 2}" r="1.4" fill="#c8563a"/>`).join(''),
+      // a wooden travel trunk, left at the edge of the square
+      outside: () => `<ellipse cy="8" rx="26" ry="8" fill="#000" opacity=".15"/><rect x="-22" y="-26" width="44" height="30" rx="4" fill="${WOOD[0]}" ${ln(WOOD[2], 2.6)}/><path d="M-22 -10h44" ${ln(WOOD[2], 2)}/>`
+        + `<rect x="-5" y="-16" width="10" height="8" rx="2" fill="${WOOD[1]}" ${ln(WOOD[2], 1.8)}/><rect x="-22" y="-26" width="6" height="30" fill="${WOOD[1]}" opacity=".5"/><rect x="16" y="-26" width="6" height="30" fill="${WOOD[1]}" opacity=".5"/>`,
     };
   })();
 

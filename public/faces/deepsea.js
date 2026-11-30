@@ -244,6 +244,9 @@ Faces.register((() => {
       sea: () => mound(30, 11) + `<path d="M0 -10v-46" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M0 -10v-46" stroke="#8a9ab0" stroke-width="2.5" stroke-linecap="round"/>`
         + [20, 32, 44].map((r, i) => `<path d="M${-r} ${-56 - r * .3}q${r} ${-r * .9} ${r * 2} 0" fill="none" stroke="${LIGHT}" stroke-opacity="${.55 - i * .15}" stroke-width="2.4" stroke-linecap="round"/>`).join('')
         + glowDot(0, -58, 6, '#7affd0'),
+      // a sunken chest, washed in from outside the reef
+      outside: () => mound(30, 17) + `<path d="M-22 -4h44v18h-44z" fill="${HULL_DARK}" stroke="${INK}" stroke-width="3"/><path d="M-22 -4q22-16 44 0" fill="${HULL}" stroke="${INK}" stroke-width="3"/>`
+        + `<rect x="-6" y="-8" width="12" height="9" rx="2" fill="${HULL}" stroke="${INK}" stroke-width="2"/>` + glowDot(0, 4, 3, LIGHT),
     };
   })();
 

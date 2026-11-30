@@ -477,8 +477,9 @@ function render(snap) {
     const done = a.status === 'done';
     tb.hidden = !type || done; tb.textContent = type;
     usedBadges(el.querySelector('.used'), done ? a.used : [], snap.logos);
-    const w = a.where; // the part of the codebase it last touched a file in
-    el.querySelector('.sub').innerHTML = (w ? `<span class="where" title="${esc(`Working in ${w.domain}${w.building ? ' › ' + w.building : ''} (${w.eco})`)}">${esc(w.domain)}${w.building ? `<small>${esc(w.building)}</small>` : ''}</span>` : '') +
+    const w = a.where; // the part of the codebase it last touched a file in (or outside it)
+    el.querySelector('.sub').innerHTML = (w ? w.eco === 'outside' ? `<span class="where" title="Working outside the repo">outside the repo</span>`
+      : `<span class="where" title="${esc(`Working in ${w.domain}${w.building ? ' › ' + w.building : ''} (${w.eco})`)}">${esc(w.domain)}${w.building ? `<small>${esc(w.building)}</small>` : ''}</span>` : '') +
       esc([a.project, a.branch].filter(Boolean).join(' · '));
     el.title = [a.description, a.sessionName].filter(Boolean).join('\n');
     el.querySelector('.doing').innerHTML = doingHtml(a, el.classList.contains('open'));

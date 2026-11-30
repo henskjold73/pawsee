@@ -233,6 +233,9 @@ Faces.register((() => {
           + [...Array(spokes)].map((_, i) => `<path d="M0 -40L${pt(i, R).join(' ')}" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>`).join('')
           + rings.map(r => `<path d="M${[...Array(spokes + 1)].map((_, i) => pt(i % spokes, r).join(' ')).join('L')}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.1"/>`).join('')
           + [[1, 26], [3, 18], [6, 34], [5, 10]].map(([i, r]) => `<circle cx="${pt(i, r)[0]}" cy="${pt(i, r)[1]}" r="2.4" fill="${DEW}" stroke="#fff" stroke-width=".8"/>`).join(''); },
+      // a bedroll bundle, tied up and left at the edge of the clearing
+      outside: () => `<ellipse cy="8" rx="26" ry="8" fill="${MOSS_DARK}" opacity=".5"/><path d="M-20 4q0-18 20-18t20 18q-6 6-20 6t-20-6z" fill="${BARK}" stroke="${INK}" stroke-width="2.4"/><path d="M-14 -8q14-10 28 0M-8 2q8-6 16 0" fill="none" stroke="${BARK_DARK}" stroke-width="2"/>`
+        + `<circle cx="-14" cy="-10" r="4" fill="${WOOD_TOP}" stroke="${INK}" stroke-width="1.6"/><circle cx="12" cy="-6" r="3" fill="${WOOD_TOP}" stroke="${INK}" stroke-width="1.6"/>`,
     };
   })();
 

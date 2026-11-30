@@ -75,7 +75,7 @@ test('plain folders, relative paths, and what belongs to the base', () => {
   assert.deepEqual(domainOf(at(root, 'lib/parser/deep/ast.js'), root), { eco: 'plain', domain: 'parser', building: 'deep' });
   assert.deepEqual(domainOf(at(root, 'README.md'), root), { eco: 'plain', domain: 'README', building: null }); // a flat project: a root file is its own island
   assert.equal(domainOf(at(root, '.gitignore'), root), null);
-  assert.equal(domainOf(join(dirname(root), 'elsewhere', 'x.js'), root), null);
+  assert.deepEqual(domainOf(join(dirname(root), 'elsewhere', 'x.js'), root), { eco: 'outside' });
   assert.equal(domainOf('', root), null);
   assert.equal(domainOf(at(root, 'lib/parser/tokens.js'), ''), null);
 });

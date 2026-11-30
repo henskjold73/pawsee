@@ -233,6 +233,9 @@ Faces.register((() => {
       sea: () => pad(30) + `<g transform="scale(.72)"><path d="M-14 0L0 -70L14 0M-9 -24h18M-5 -46h10" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`
         + `<path d="M-22 -86q10 22 34 10z" fill="${STEEL}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -78l10-12" stroke="${INK}" stroke-width="2.5"/><circle cx="12" cy="-92" r="3.6" fill="#ff5a4a" stroke="${INK}" stroke-width="1.4"/>`
         + [12, 20].map((r, i) => `<path d="M${18 + r * .5} ${-100 - r}q${r} ${r * .6} ${r * .3} ${r * 1.6}" fill="none" stroke="#fff" stroke-opacity="${.85 - i * .3}" stroke-width="2.4" stroke-linecap="round"/>`).join('') + '</g>', // shrunk to stay inside the map's top edge
+      // a steel cargo crate on its own pad, shipped in from outside
+      outside: () => pad(30) + `<g transform="translate(0 -24)">${box(-26, -22, 52, 36, STEEL)}<rect x="-26" y="-22" width="52" height="8" fill="${HAZARD}"/>`
+        + `<rect x="-6" y="4" width="12" height="10" rx="2" fill="${STEEL_DARK}"/><circle cx="16" cy="-4" r="3" fill="${LED[1]}" stroke="${INK}" stroke-width="1.4"/></g>`,
     };
   })();
 

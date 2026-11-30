@@ -235,6 +235,9 @@ Faces.register((() => {
         return `<path d="${d}" fill="none" stroke="${FELT_RED}" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>`; },
       // a tangled ball of yarn: the web
       sea: () => ball(0, -22, 26, '#8ac06a') + `<path d="M-20 -6q-30 10-24 28t30 4q18-14 40-2t22-12" fill="none" stroke="#8ac06a" stroke-width="3.4" stroke-linecap="round"/><path d="M14 -40q22-18 34-2" fill="none" stroke="#8ac06a" stroke-width="3.4" stroke-linecap="round"/>`,
+      // a felt drawstring pouch, carried in from somewhere else
+      outside: () => `<ellipse cy="8" rx="26" ry="8" fill="#000" opacity=".1"/><path d="M-20 4q-2-24 20-24t20 24q-4 6-20 6t-20-6z" fill="${FELT[4]}" stroke="${INK}" stroke-width="2.4"/>${stitch('M-20 4q-2-24 20-24t20 24', CREAM)}`
+        + button(-8, -8, 4, FELT[0]) + button(8, -4, 3.5, CREAM) + `<path d="M-14 -22q14-8 28 0" fill="none" stroke="${WICKER_DARK}" stroke-width="2.4" stroke-linecap="round"/>`,
     };
   })();
 

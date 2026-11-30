@@ -229,6 +229,9 @@ Faces.register((() => {
       sea: () => `<path d="${blob(34, 5, 9, .3)}" fill="#7d7468" stroke="${INK}" stroke-width="2.5"/>`
         + `<rect x="-5" y="-58" width="10" height="56" fill="${WOOD}" stroke="${INK}" stroke-width="2"/><path d="M-5 -44h10M-5 -30h10" stroke="${RED}" stroke-width="4"/>`
         + `<circle cy="-66" r="22" fill="${YELLOW}" opacity=".25"/><path d="M0 -82q11 9 5 18q-5 6-10 0q-6-9 5-18z" fill="#f08a24" stroke="${INK}" stroke-width="2"/><path d="M0 -74q5 5 2 9q-3 3-5 0q-2-5 3-9z" fill="${YELLOW}"/>`,
+      // a beach chest, half-buried in sand, washed ashore from somewhere else
+      outside: () => `<path d="${blob(26, 9, 9, .25, .55)}" fill="${SAND_DARK}" opacity=".6"/><rect x="-20" y="-20" width="40" height="22" rx="3" fill="${WOOD}" stroke="${INK}" stroke-width="2.5"/><path d="M-20 -20q20-14 40 0" fill="none" stroke="${INK}" stroke-width="2.5"/>`
+        + `<rect x="-5" y="-14" width="10" height="8" rx="2" fill="${YELLOW}" stroke="${INK}" stroke-width="1.8"/><path d="M-20 -8h40" stroke="${INK}" stroke-opacity=".4" stroke-width="1.6"/>`,
     };
   })();
 

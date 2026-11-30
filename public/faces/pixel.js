@@ -237,6 +237,8 @@ Faces.register((() => {
         return crisp([...Array(n)].map((_, i) => { const t = (i + .5) / n, x = Math.round((x1 + (x2 - x1) * t) / P), y = Math.round((y1 + (y2 - y1) * t) / P); return px(x - 1, y, 2, 1, DIRT); }).join('')); },
       // a tower with a blinking signal at the top
       sea: () => '<g transform="scale(.75)">' + crisp(px(-1, -9, 2, 9, STONE_D) + px(-2, -1, 4, 1, STONE_D) + px(-2, -10, 4, 1, DARK) + px(-1, -11, 2, 1, SIGNAL) + px(-3, -13, 1, 1, '#fff') + px(2, -13, 1, 1, '#fff') + px(-4, -14, 1, 1, '#fff') + px(3, -14, 1, 1, '#fff')) + '</g>', // scaled to stay inside the map's top edge
+      // a pixel treasure chest, carried in from outside the map
+      outside: () => '<g transform="scale(.9)">' + crisp(px(-3, -4, 6, 1, '#6a4420') + px(-3, -3, 6, 4, '#a87a3a') + px(-3, -1, 6, 1, DARK) + px(-1, -2, 2, 1, '#e8c860') + px(-4, -4, 1, 1, '#4a2e10') + px(3, -4, 1, 1, '#4a2e10')) + '</g>',
     };
   })();
 

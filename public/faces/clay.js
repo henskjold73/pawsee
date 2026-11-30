@@ -226,6 +226,9 @@ Faces.register((() => {
       sea: () => `<g ${LUMP}><rect x="-30" y="-48" width="60" height="44" rx="10" fill="#8a6ad0" ${edge(2.4)}/><rect x="-22" y="-40" width="34" height="28" rx="6" fill="#bfeaf2" ${edge()}/>`
         + `<circle cx="20" cy="-34" r="3.5" fill="#f2c86a"/><circle cx="20" cy="-22" r="3.5" fill="#f2c86a"/><path d="M-4 -48l-14-24M4 -48l10-20 8 4" fill="none" stroke="${PUPIL}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
         + `<rect x="-22" y="-4" width="8" height="8" rx="2" fill="#5a4aa0"/><rect x="14" y="-4" width="8" height="8" rx="2" fill="#5a4aa0"/>${shine(-12, -34, 8, 3)}</g>`,
+      // a lumpy clay travel case, packed and waiting at the hill's edge
+      outside: () => `<g ${LUMP}><path d="M-24 10q-2-30 24-30t24 30z" fill="${HILLS[2]}" ${edge(2.6)}/><rect x="-28" y="-6" width="56" height="10" rx="4" fill="${HILLS[2]}" ${edge(2.2)}/>`
+        + `<rect x="-8" y="-34" width="16" height="10" rx="4" fill="${TRUNK}" ${edge(2)}/>${shine(-10, -14, 10, 5)}</g>`,
     };
   })();
 
