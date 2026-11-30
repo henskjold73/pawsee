@@ -31,6 +31,7 @@ test('nx: without tags the folder under libs is the domain', () => {
   const root = repo({ 'nx.json': '{}', 'libs/booking/data-access/project.json': '{}', 'libs/booking/data-access/src/lib/api.ts': '', 'apps/web/src/main.ts': '' });
   assert.deepEqual(domainOf(at(root, 'libs/booking/data-access/src/lib/api.ts'), root), { eco: 'nx', domain: 'booking', building: 'data-access' });
   assert.deepEqual(domainOf(at(root, 'apps/web/src/main.ts'), root), { eco: 'nx', domain: 'web', building: null });
+  assert.equal(domainOf(at(root, 'nx.json'), root), null); // root files belong to the base
 });
 
 test('dotnet: the solution prefix and layer suffix come off the project name', () => {
@@ -40,6 +41,7 @@ test('dotnet: the solution prefix and layer suffix come off the project name', (
   assert.deepEqual(domainOf(at(root, 'src/Acme.Booking.Api/Controllers/BookingController.cs'), root), { eco: 'dotnet', domain: 'Booking', building: 'Api' });
   assert.deepEqual(domainOf(at(root, 'tests/Acme.Booking.Api.Tests/BookingTests.cs'), root), { eco: 'dotnet', domain: 'Booking', building: 'Api.Tests' });
   assert.deepEqual(domainOf(at(root, 'src/Acme.Payments/Pay.cs'), root), { eco: 'dotnet', domain: 'Payments', building: null });
+  assert.equal(domainOf(at(root, 'Acme.sln'), root), null);
 });
 
 test('dotnet: a solution named after one domain keeps that domain', () => {
@@ -52,7 +54,8 @@ test('react: pages, features and Next app routes', () => {
     'src/pages/Checkout.tsx': '', 'src/pages/index.tsx': '', 'src/utils/date.ts': '' });
   assert.deepEqual(domainOf(at(root, 'src/features/booking/components/Form.tsx'), root), { eco: 'react', domain: 'booking', building: 'components' });
   assert.deepEqual(domainOf(at(root, 'src/pages/Checkout.tsx'), root), { eco: 'react', domain: 'Checkout', building: null });
-  assert.deepEqual(domainOf(at(root, 'src/utils/date.ts'), root), { eco: 'plain', domain: 'utils', building: null }); // not under a page folder
+  assert.deepEqual(domainOf(at(root, 'src/utils/date.ts'), root), { eco: 'plain', domain: 'utils', building: 'date.ts' }); // not under a page folder
+  assert.equal(domainOf(at(root, 'package.json'), root), null); // a React repo's root files belong to the base
   const next = repo({ 'package.json': JSON.stringify({ dependencies: { next: '15', react: '19' } }), 'app/(shop)/booking/[id]/page.tsx': '' });
   assert.deepEqual(domainOf(at(next, 'app/(shop)/booking/[id]/page.tsx'), next), { eco: 'react', domain: 'booking', building: '[id]' });
 });
@@ -66,10 +69,12 @@ test('python: src packages, and Django apps', () => {
 });
 
 test('plain folders, relative paths, and what belongs to the base', () => {
-  const root = repo({ 'lib/parser/tokens.js': '', 'README.md': '' });
-  assert.deepEqual(domainOf(at(root, 'lib/parser/tokens.js'), root), { eco: 'plain', domain: 'parser', building: null });
-  assert.deepEqual(domainOf('lib/parser/tokens.js', root), { eco: 'plain', domain: 'parser', building: null });
-  assert.equal(domainOf(at(root, 'README.md'), root), null);
+  const root = repo({ 'lib/parser/tokens.js': '', 'lib/parser/deep/ast.js': '', 'README.md': '', '.gitignore': '' });
+  assert.deepEqual(domainOf(at(root, 'lib/parser/tokens.js'), root), { eco: 'plain', domain: 'parser', building: 'tokens.js' });
+  assert.deepEqual(domainOf('lib/parser/tokens.js', root), { eco: 'plain', domain: 'parser', building: 'tokens.js' });
+  assert.deepEqual(domainOf(at(root, 'lib/parser/deep/ast.js'), root), { eco: 'plain', domain: 'parser', building: 'deep' });
+  assert.deepEqual(domainOf(at(root, 'README.md'), root), { eco: 'plain', domain: 'README', building: null }); // a flat project: a root file is its own island
+  assert.equal(domainOf(at(root, '.gitignore'), root), null);
   assert.equal(domainOf(join(dirname(root), 'elsewhere', 'x.js'), root), null);
   assert.equal(domainOf('', root), null);
   assert.equal(domainOf(at(root, 'lib/parser/tokens.js'), ''), null);

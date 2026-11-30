@@ -77,19 +77,20 @@ export function makeDomainOf(fs = realFs) {
     const rel = relative(root, abs);
     if (!rel || rel.startsWith('..') || isAbsolute(rel)) return null;
     const parts = rel.split(/[\\/]/);
-    if (parts.length < 2) return null; // a file at the root belongs to the base
+    const atRoot = parts.length < 2; // a file at the root: the base in a structured repo, its own island in a plain one
     const dir = dirname(abs), ups = upFrom(dir, root);
 
     for (const d of ups) {
       const csproj = list(d).find(f => f.endsWith('.csproj') || f.endsWith('.fsproj'));
       if (csproj) return { eco: 'dotnet', ...dotnet(d, csproj, root) };
     }
-    if (exists(join(root, 'nx.json'))) { const r = nx(dir, root, parts); return r && { eco: 'nx', ...r }; }
+    if (atRoot && list(root).some(f => /\.(sln|slnx|csproj|fsproj)$/.test(f))) return null;
+    if (exists(join(root, 'nx.json'))) { if (atRoot) return null; const r = nx(dir, root, parts); return r && { eco: 'nx', ...r }; }
     for (const d of [...ups, root]) {
       const pkg = json(read(join(d, 'package.json')));
       if (!pkg) continue;
       const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-      if (deps.react || deps.next) { const r = react(d, abs); if (r) return { eco: 'react', ...r }; }
+      if (deps.react || deps.next) { if (atRoot) return null; const r = react(d, abs); if (r) return { eco: 'react', ...r }; }
       break; // the nearest package.json decides
     }
     const django = ups.find(d => exists(join(d, 'apps.py')));
@@ -98,8 +99,9 @@ export function makeDomainOf(fs = realFs) {
       return { eco: 'python', domain: basename(django), building: below.length > 1 ? below[0] : null };
     }
     const python = ['pyproject.toml', 'setup.py', 'manage.py'].some(f => exists(join(root, f)));
-    const r = fromParts(parts);
-    return r && { eco: python ? 'python' : 'plain', ...r };
+    // no ecosystem to go by, so a flat project still has a map: a file straight in a domain's folder is a building of it
+    const r = fromParts(parts), own = parts.length >= 2 && r && !r.building && parts.at(-2) === r.domain;
+    return r && { eco: python ? 'python' : 'plain', ...r, building: own ? parts.at(-1) : r.building };
   };
 }
 
